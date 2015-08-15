@@ -6,7 +6,7 @@ This should be the main page.
 
 This project starts with a simple need - to share what I use to manage the Oracle RDBMS infrastructure. There is a central monitoring host, named here logwatch, that gathers some info about the databases and allows the analysis. Below are the steps to configure the logwatch host and install/configure various tools that I found interesting and usefull at some point.
 
-  1. Monitoring host setup - [OraInfSettings](OraInfSettings.md)
+  1. Monitoring host setup - [OraInfSettings](OraInfSettings)
   1. Depot with frequently used scripts - [Scripto](Scripto.md).
   1. Place where all the metadata about our databases are stored. [OracleLdap](OracleLdap.md).
   1. First glance look at database performance - the waits monitoring - [Rrdora](Rrdora.md).
