@@ -1,5 +1,7 @@
 # Monitoring Oracle RDBMS #
 
+This should be the main page.
+
 <img src='http://oracleinfrastructure.googlecode.com/files/oracleinfra.png' width='648' />
 
 This project starts with a simple need - to share what I use to manage the Oracle RDBMS infrastructure. There is a central monitoring host, named here logwatch, that gathers some info about the databases and allows the analysis. Below are the steps to configure the logwatch host and install/configure various tools that I found interesting and usefull at some point.
