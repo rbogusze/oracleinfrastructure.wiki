@@ -1,5 +1,7 @@
 # Monitoring Oracle RDBMS #
 
+ala ma kota
+
 This should be the main page.
 
 <img src='http://oracleinfrastructure.googlecode.com/files/oracleinfra.png' width='648' />
