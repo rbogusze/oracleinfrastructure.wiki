@@ -1,1 +1,9 @@
+* Kot ma czasem ale
 Ala ma kota
+
+$ git config --list
+$ git status
+
+$ git commit -a -m "ala"
+$ git push origin master
+
