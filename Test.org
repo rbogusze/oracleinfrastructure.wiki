@@ -13,3 +13,6 @@ $ . $HOME/scripto/ebs/app_env
 $ cd $INST_TOP/admin/scripts
 $ perl adpreclone.pl appsTier
 #+end_example
+
+* Bla bla :noexport:
+Hide me!
