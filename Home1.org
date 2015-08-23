@@ -4,7 +4,8 @@ ala ma kota
 
 This should be the main page.
 
-<img src='images/oracleinfra.png' width='648' />
+<img src='https://github.com/rbogusze/oracleinfrastructure/wiki/images/oracleinfra.png' width='648' />
+
 
 This project starts with a simple need - to share what I use to manage
 the Oracle RDBMS infrastructure. There is a central monitoring host,
