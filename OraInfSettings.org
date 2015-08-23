@@ -6,9 +6,15 @@ All the provided examples use CentOs 5.8 install.
 
 Some standard packages used
 
-=# yum install vim-common vim-enhanced gawk screen subversion xorg-x11-tools dialog=
+#+begin_example
+# yum install vim-common vim-enhanced gawk screen subversion xorg-x11-tools dialog
+#+end_example
 
 Make sure that the hosts can see each other. Test on both logwatch and
 dbhost 
 
-=# ping logwatch # ping dbhost=
+#+begin_example
+# ping logwatch 
+# ping dbhost
+#+end_example
+
