@@ -1,9 +1,5 @@
 * Monitoring Oracle RDBMS
 
-ala ma kota
-
-This should be the main page.
-
 [[images/oracleinfra.png]]
 
 
