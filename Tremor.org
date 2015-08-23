@@ -1,9 +1,8 @@
-# Introduction #
+* Introduction
 
 Some basic checks are possible with this module, like:
 
 | Tablespace Monitoring | Make sure there is free space in tablespace |
-|:----------------------|:--------------------------------------------|
 | Filesystem Monitoring | Make sure there is free space in filesystem |
 | Tnsping Monitoring    | Make sure that users can connect to DB      |
 | Port Monitoring       | Make sure that some ports are open          |
@@ -11,12 +10,13 @@ Some basic checks are possible with this module, like:
 | Jobs Packages Monitoring | Make sure there are no invalid jobs / packages |
 
 Installation.
-```
+#+begin_example
 $ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_tremor oi_tremor
-```
+#+end_example
+
 
 Install required perl packages
-```
+#+begin_example
 # yum install perl-Net-SSH
 # yum install perl-Net-SSH-Perl
 # yum install perl-Math-BigInt-GMP
@@ -29,11 +29,11 @@ Install required perl packages
 # perl -MCPAN -e 'install DBD::Oracle'
 # perl -MCPAN -e 'install Math::BigInt'
 # perl -MCPAN -e 'install Class::ErrorHandler'
-```
+#+end_example
 
 All the details are of course configured by LDAP atributes. What the attributes do is pretty self-explaniatory.
 
-```
+#+begin_example
 TnspingMonitoring
 orainfDbTnspingMonitoring: TRUE
 orainfDbTnspingMonitoringEscalation: 15
@@ -75,6 +75,6 @@ JobsPackagesMonitoring
 orainfDbCheckJobsPackages=TRUE
 orainfDbCheckJobsPackagesFrequency
 orainfDbCheckJobsPackagesReceipients
-```
 
+#+end_example
 
