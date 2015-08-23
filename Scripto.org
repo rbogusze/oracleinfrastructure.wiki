@@ -1,32 +1,35 @@
+Depot for frequently used scripts.
+
 The need is pretty obvious. It is usefull to have a location where all the favourite scripts are stored, that can be centrally synchronized and used by varius bash and SQL scripts.
 
 I call this one 'scripto' and place it always in HOME directory. It is called 'scripto' to diferenciate it from 'scripts' name which is sometimes found.
 
-```
+#+begin_example
 $ cd
 $ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/scripto scripto 
 $ cd 
-```
+#+end_example
 
 If going through proxy provide the proxy address in svn configuration for the whole system:
-```
+#+begin_example
 # vi /etc/subversion/servers
 [Global]
 http-proxy-host=proxy.example.com
 http-proxy-port=3128
-```
+#+end_example
 
 Or just locally for the current user
-```
+#+begin_example
 $ vi ~/.subversion/servers
 http-proxy-host=proxy.example.com
 http-proxy-port=3128
-```
+#+end_example
+
 
 Following projects use extensively from this depot, but I also use it for frequently used SQL scripts.
 
 Together with variable SQLPATH I can run the SQL scripts in SQL\*Plus.
-```
+#+begin_example
 $ vi .bash_profile
 SQLPATH=$HOME/scripto/oracle/sqlbin
 export SQLPATH
@@ -46,10 +49,10 @@ UNDO2			       1.68		      465	     457
 SYSAUX			       90.99		      612	      55
 SYSTEM			       98.97		      790	       8
 USERS			       99.03		      186	       2
-```
+#+end_example
+
 
 Some of the scripts explained
-| tbs.sql | Show size of tablespaces |
-|:--------|:-------------------------|
-| users.sql | User session details     |
+| tbs.sql    | Show size of tablespaces     |
+| users.sql  | User session details         |
 | active.sql | Active session with sql text |
