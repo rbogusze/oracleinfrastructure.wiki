@@ -4,6 +4,8 @@ ala ma kota
 
 This should be the main page.
 
+<img src='images/oracleinfra.png' width='648' />
+
 This project starts with a simple need - to share what I use to manage
 the Oracle RDBMS infrastructure. There is a central monitoring host,
 named here logwatch, that gathers some info about the databases and
