@@ -19,7 +19,7 @@ Nice links:
 Configure ldap to be used as Oracle repository for service names
 #+begin_example
 # cd /home
-# svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_ldap oi_ldap 
+# svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_ldap
 #+end_example
 
 Include the main ldap configuration
