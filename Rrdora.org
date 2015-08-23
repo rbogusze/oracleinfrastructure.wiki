@@ -1,4 +1,4 @@
-<img src='http://oracleinfrastructure.googlecode.com/files/rrdora.png' width='648' height='506' />
+[[images/rrdora.png]]
 
 For a long time (since at least version 8) the Oracle RDBMS has provided the waits interface that allowed an administrator to actually see where the time is spend during the query execution.
 
@@ -14,49 +14,46 @@ I tried to contact the author but and discuss my additions, but received no resp
 Please note, it is assumed that the databases beeing monitored have a user that is able to connect to database and select instance statistics. For the sake of simplicity and previous experiences I use the user perfstat available after installing statspack. Althou superseeded in 10g by AWR reports can still be used simultaniusly.
 
 To install statspack do (in examples below I use password: perfstat):
-```
+#+begin_example
 $ sqlplus / as sysdba
 > @?/rdbms/admin/spcreate
-```
+#+end_example
 
 Download the rrdora code
-```
+#+begin_example
 $ cd
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_rrdora oi_rrdora
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_rrdora
 $ mkdir oi_rrdora/logs
-```
+#+end_example
 
 Install the http server
-```
+#+begin_example
 # yum install httpd
 # chkconfig httpd on
-```
 
-
-```
 # service httpd start
 # yum install rrdtool
 
 # mkdir /var/www/html/rrdora
 # chown orainf:orainf /var/www/html/rrdora
-```
+#+end_example
 
 The provided rrdora.dblist contains a static TEST2 entry, lets try to run with that for to see if rrdora works in its simple configuration.
 
 To populate the round-robin database that stores the waits statistics run:
-```
+#+begin_example
 $ ./rrdora.rrd.sh rrdora.dblist
-```
+#+end_example
 
 Lets run the statistics gathering
-```
+#+begin_example
 $ ./rrdora.get.sh rrdora.dblist
-```
+#+end_example
 
 Lets generate the images for web page
-```
+#+begin_example
 $ ./rrdora.img.sh rrdora.dblist
-```
+#+end_example
 
 Wait 5min and repeat the statistics images gathering.
 
@@ -74,38 +71,34 @@ Adding rrdora specific LDAP attributes. This is why I like LDAP, I can add attri
 
 | orainfDbRrdoraMonitoring = | TRUE/FALSE | determines whether we consider that DB for rrdora monitoring |
 |:---------------------------|:-----------|:-------------------------------------------------------------|
-| orainfDbRrdoraUser =       | 
+| orainfDbRrdoraUser =       | <USERNAME> | user used to connect to database                             |
 
-&lt;USERNAME&gt;
-
- | user used to connect to database                             |
-
-```
+#+begin_example
 $ ldapvi -D "cn=Manager,dc=orainf,dc=com" --host logwatch --discover
 Add two attributes to cn=TEST2,cn=OracleContext,dc=orainf,dc=com:
 orainfDbRrdoraMonitoring: TRUE
 orainfDbRrdoraUser: perfstat
-```
+#+end_example
 
 Now we need to be able to generate dynamically the rrdora.dblist based on the info from LDAP.
 
 To be able to ask the LDAP from bash I created a wrapper which contains the connection information to LDAP server. That way when the location changes I have change only one file.
 
 Install required perl module
-```
+#+begin_example
 # yum install perl-LDAP
-```
+#+end_example
 
 Ask LDAP using a perl script.
-```
+#+begin_example
 $ $HOME/scripto/perl/ask_ldap.pl "orainfDbRrdoraMonitoring=TRUE" "['cn', 'orainfDbRrdoraUser']"
 TEST2 perfstat
-```
+#+end_example
 
 The above command should return one row for now. See that we filter the LDAP entries for having orainfDbRrdoraMonitoring=TRUE and want to display the values of 'cn', 'orainfDbRrdoraUser' attributes. That is the beauty of LDAP.
 
 Now lets combine it all to a script that will output expected format for rrdora.dblist and put into crontab
-```
+#+begin_example
 $ echo "V_PASS=perfstat" >> $HOME/.credentials
 $ crontab -e
 #
@@ -113,49 +106,51 @@ $ crontab -e
 #
 */5 * * * * . ${HOME}/.bash_profile; cd ${HOME}/oi_rrdora; ./prepare_rrdora.dblist.sh > rrdora.dblist; ./rrdora.rrd.sh rrdora.dblist; ./rrdora.get.sh rrdora.dblist; ./rrdora.img.sh rrdora.dblist
 
-```
+#+end_example
+
 
 As you see we provide a hardcoded password, for now lets assume we can afford that. We will deal with that later.
 
 As a result we have the statistics that are refresh every 5 min, and everytime we add a database to LDAP and set the required attribute the database will be monitored by rrdora.
 
 To see its power lets assume that we have created new database. The easy way to add a new database to LDAP is to copy the current entry and modify the required attributes.
-```
+#+begin_example
 $ ldapsearch -x -b 'dc=orainf,dc=com' '(cn=TEST2)' > new.ldif
-```
+#+end_example
 
 Modify requred attributes, delete the info messages and add new record to LDAP. Let us assume it called ZEBRA.
-```
+#+begin_example
 $ vim new.ldif
 $ ldapadd -x -D "cn=Manager,dc=orainf,dc=com" -W -f new.ldif
-```
+#+end_example
 
 Make sure you can establish the connection
-```
+#+begin_example
 $ tnsping ZEBRA
 $ sqlplus perfstat@ZEBRA
-```
+#+end_example
 
 After 10min the new database should be available to chose from the pop-up menu at our rrdora web site = http://logwatch/rrdora/
 
 Done.
 
 Extra storage of the day view images.
-```
+#+begin_example
 # mkdir /var/www/html/rrdora_history
 # chown orainf:orainf /var/www/html/rrdora_history
-```
+#+end_example
+
 
 And add to orainf crontab
-```
+#+begin_example
 $ crontab -e
 12 18 * * * . ${HOME}/.bash_profile; cd ${HOME}/oi_rrdora; ./rrdora_history.sh > /dev/null
+#+end_example
 
-```
 
 
-## troubleschooting ##
-### ERROR: unknown option '--unit' ###
+** troubleschooting
+*** ERROR: unknown option '--unit' 
 During image generation by rrdtool.
 
 rrdtool graph (...) --unit 1
@@ -163,7 +158,7 @@ but this option is not present in current rrdtool -
 http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html
 removing it
 
-### Images do not show in browser ###
+*** Images do not show in browser
 Althou the apache log says that the image is properly 'get' the browser shows nothing. What is weird is that picture properties show: naturalHeight: 0 naturalWidth: 0 but in reality it is for example width='498' height='285'.
 
 After a long and painful research it turned out that this behaviour happens only on Windows OS and when the Widows Firewall is enabled.
