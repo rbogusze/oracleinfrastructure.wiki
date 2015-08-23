@@ -1,4 +1,4 @@
-<img src='http://oracleinfrastructure.googlecode.com/files/oralms.png' width='648' height='506' />
+[[images/oralms.png]]
 
 ORALMS (ORacle ALert log Monitoring System) - Alert log monitoring. This is the real time monitoring of all alertlogs, and some other logs that I find essential in day to day monitoring.
 
@@ -13,29 +13,31 @@ Anyway this is what works for me.
 We need to create an unpriviledged user that will be able to connect to database host for us, without beeing asked for password, and do the tail -f of database alert log.
 
 On the logwatch host prevent SSH session from beeing time-out by some firewall or other network equipment add the following parameters to the Host **section :
-```
 
+#+begin_example
 !!! check again, are those parameters valid? !!!
 # vim /etc/ssh/sshd_config
 #ServerAliveInterval 300
 #ServerAliveCountMax 2
-```**
+#+end_example
+
 
 Install some additional packages
-```
+#+begin_example
 # yum install perl-LDAP gcc expect
-```
+#+end_example
 
 On the DB host that will be monitored create an unpriviledged user, for example named logwatch on each database host. We will connect as that user to tail the alert log from logwatch host.
-```
+#+begin_example
 # adduser logwatch
 # passwd logwatch
-```
+#+end_example
+
 
 Allow for others to read the alertlog file. E.g.
-```
+#+begin_example
 $ chmod o+r /TEST/u01/app/oracle/admin/TEST/bdump/alert_TEST2.log
-```
+#+end_example
 
 I do not want to repeat the procedure that has been explained many times. For example use the procedure described in secion 'Configuring the Secure Shell'
 http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFGBJ
@@ -43,44 +45,44 @@ http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFG
 The final result should be the ability to login to remote hosts without beeing asked for password.
 
 From orainf host login to host2 and vmware10202 and make sure that you can read the alert log.
-```
+#+begin_example
 $ ssh -l logwatch dbhost
 logwatch@dbhost$ tail /TEST/u01/app/oracle/admin/TEST/bdump/alert_TEST.log
-```
+#+end_example
 
 Again we use the LDAP to decide where are the alert logs located and which user should be used to login to remote host.
 
 Add three attributes to databases TEST
-```
+#+begin_example
 orainfOsLogwatchUser: logwatch
 orainfDbAlertLogFile: <provide actual locations>
 orainfDbAlertLogMonitoring: TRUE
-```
+#+end_example
 
 Download the scripts that does the work
-```
+#+begin_example
 $ cd
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_oralms oi_oralms
-```
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_oralms
+#+end_example
 
 Test the script responsible for gathering the logs
-```
+#+begin_example
 $ cd oi_oralms
 $ ./oralms_gather_monitor.sh
-```
+#+end_example
 
 Now you should be able to see in /tmp/global\_alert\_raw.log that the logs are comming. Test it by logging to database host and add some test message to alert log. You should shortly see that on global\_alert\_raw.log.
 
 Few explanations about the format. Each line is preceeded with meta information describing from which database it is comming. I use the format
-```
+#+begin_example
 <LDAP name>_<SID>_<hostname>_<A for alertlog, D for dataguard log 
-```
+#+end_example
 (later more about it).
 
 As many of the messages recorded in alertlogs are informational in nature I decide to filter those I find useless. To do that I use the logsurfer package.
 
 Install logsurfer
-```
+#+begin_example
 # cd /opt
 # wget https://distfiles.macports.org/logsurfer/logsurfer+-1.6b.tar.gz
 # tar xvzf logsurfer+-1.6b.tar.gz
@@ -88,12 +90,12 @@ Install logsurfer
 # ./configure
 # make
 # make install
-```
+#+end_example
 
 To make life more colorful I use the package logmon
 
 Install logmon
-```
+#+begin_example
 # cd /opt
 # yum install ncurses-devel gcc-c++
 # wget http://www.edespot.com/code/LogMon/LogMon-0.4.3.src.tgz
@@ -102,31 +104,32 @@ Install logmon
 # ./configure
 # make
 # make install
-```
+#+end_example
 
 Add to crontab oralms\_gather\_monitor.sh to refresh the broken tail connections.
-```
+#+begin_example
 $ crontab -e
 #
 # ORALMS
 #
 */42 * * * * /home/orainf/oi_oralms/oralms_gather_monitor.sh
-```
+#+end_example
+
 
 Now running the console can be done in two following steps
-```
+#+begin_example
 $ cd oi_oralms
 $ screen
 $ ./oralms_filter.sh filter_all.conf
 Now press 'Ctrl + a c' to open new console in screen
 $ ./oralms_view.sh
 Now press 'Ctrl + a c' to open new console in screen
-```
+#+end_example
 
 This will print a timestamp every 15min
-```
+#+begin_example
 $ cd /tmp
 $ watch -n 900 'date >> ./global_alert_raw.log'
-```
+#+end_example
 
 Go back to alert log view by pressing 'Ctr + a n' you should see some aler log messages. Try rebooting a database or causing an ORA-600 to see some nice colors :)
