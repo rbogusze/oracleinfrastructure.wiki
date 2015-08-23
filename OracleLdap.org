@@ -1,4 +1,6 @@
-![http://oracleinfrastructure.googlecode.com/files/JXplorer.png](http://oracleinfrastructure.googlecode.com/files/JXplorer.png)
+Implementing LDAP for Oracle 
+
+[[images/JXplorer.png]]
 
 At the beginning there was tnsnames.ora. It was sufficient for few static databases. LDAP is for Oracle Database what DNS is for /etc/hosts. You ask for name and it gives you the connection description.
 
@@ -6,27 +8,29 @@ As an additional, but very importane feature you can store additional attributes
 
 For the LDAP uniqe numbering I applied to IANA for Private Enterprise Number and received one. It is 35297.
 
-## Install LDAP ##
+* Install LDAP
 Nice links:
   * http://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-ldap-quickstart.html
 
-```
+#+begin_example
 # yum install openldap openldap-servers openldap-clients
-```
+#+end_example
 
 Configure ldap to be used as Oracle repository for service names
-```
+#+begin_example
 # cd /home
 # svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_ldap oi_ldap 
-```
+#+end_example
+
 Include the main ldap configuration
-```
+#+begin_example
 # cd /etc/openldap/
 # mv slapd.conf slapd.conf_org
 # ln -s /home/oi_ldap/slapd.conf .
-```
+#+end_example
+
 Change the LDAP Password by editing
-```
+#+begin_example
 # vi /home/oi_ldap/slapd.conf
 rootpw          secret
 
@@ -34,52 +38,58 @@ rootpw          secret
 # chkconfig ldap on
 # cd /home/oi_ldap/
 # ldapadd -x -D "cn=Manager,dc=orainf,dc=com" -W -f orainf.ldif
-```
+#+end_example
+
 See if it works
-```
+#+begin_example
 # ldapsearch -x -b 'dc=orainf,dc=com' '(objectclass=*)'
-```
+#+end_example
+
+
 Add example entries
-```
+#+begin_example
 # ldapadd -x -D "cn=Manager,dc=orainf,dc=com" -W -f example.ldif
-```
+#+end_example
+
 Download ldapvi to edit entries in ldap
-```
 
 For RHEL4
+#+begin_example
 # cd
 # wget http://dag.wieers.com/rpm/packages/rpmforge-release/rpmforge-release-0.3.6-1.el4.rf.i386.rpm
 # rpm -i rpmforge-release-0.3.6-1.el4.rf.i386.rpm
+#+end_example
 
 For RHEL5
+#+begin_example
 # cd
 # wget http://pkgs.repoforge.org/rpmforge-release/rpmforge-release-0.5.2-2.el5.rf.x86_64.rpm
 # rpm -i rpmforge-release-0.5.2-2.el5.rf.x86_64.rpm
-
 # yum install ldapvi
 
 # ldapvi -D "cn=Manager,dc=orainf,dc=com" --host logwatch --discover
-```
+#+end_example
+
 Or / And GUI browser, eg jxplorer
 
 Install java from
-```
+#+begin_example
 http://www.java.com/en/download/linux_manual.jsp
 # mkdir /usr/java/
 # cd /usr/java/
 # chmod 755 jre-6u18-linux-i586-rpm.bin
 # ./jre-6u18-linux-i586-rpm.bin
-```
+#+end_example
 
 Create orainf user
-```
+#+begin_example
 # adduser orainf
 # passwd orainf
-```
+#+end_example
 
 Login as orainf, install jxplorer if you want. http://jxplorer.org/
-```
 
+#+begin_example
 $ ./JXv3.2_install_linux.bin
 Install into home directory.
 
@@ -90,13 +100,14 @@ Base DN: <leave empty>
 Level: User + Password
 User DN: cn=Manager,dc=orainf,dc=com
 Password: secret
-```
+#+end_example
+
 Now you can use a GUI to edit LDAP attributes.
 
 Login as orainf, install oracle 10g or 11g client
 
 Install 10g client
-```
+#+begin_example
 $ ./runInstaller
 Select Installation Type -> Administrator
 Path: /home/orainf/oracle/product/10.2.0
@@ -109,18 +120,18 @@ export ORACLE_HOME=$ORACLE_BASE/product/10.2.0
 export TNS_ADMIN=$ORACLE_HOME/network/admin
 export PATH=$PATH:$ORACLE_HOME/bin
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib
-```
-
+#+end_example
 
 or
 
 Install 11g client
-```
+
 Prepare the OS for 11g client installation
 
 Yum repositories
 http://public-yum.oracle.com/
 
+#+begin_example
 # cd /etc/yum.repos.d
 # wget http://public-yum.oracle.com/public-yum-el5.repo
 # vim public-yum-el5.repo
@@ -148,10 +159,11 @@ export ORACLE_HOME=$ORACLE_BASE/product/11.2.0/client_1
 export TNS_ADMIN=$ORACLE_HOME/network/admin
 export PATH=$PATH:$ORACLE_HOME/bin
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib
-```
+#+end_example
+
 
 To avoid the error when running tnsping: libclntsh.so.11.1: cannot restore segment prot after reloc: Permission denied
-```
+#+begin_example
 $ tnsping
 tnsping: error while loading shared libraries: /home/orainf/oracle/product/11.2.0/client_1/lib/libclntsh.so.11.1: 
 cannot restore segment prot after reloc: Permission denied
@@ -166,21 +178,23 @@ Disable firewall
 # service iptables stop
 # chkconfig iptables off
 # reboot
-```
+#+end_example
+
 
 
 Perform standard tnsnames configuration to make sure that networking is fine. Pick a database that you know is running fine and accepts connections. Make the required changes in connection description.
-```
+#+begin_example
 $ cd $TNS_ADMIN
 $ echo "TEST2=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=host2)(PORT=1521))(CONNECT_DATA=(SID=TEST2)))" >> tnsnames.ora
-```
+#+end_example
+
 Try to connect to listener on host2
-```
+#+begin_example
 $ tnsping TEST2
 should be OK
-```
+
 Now if we are sure that we can connect, lets connect using LDAP as a provider for network description.
-```
+
 $ cd $TNS_ADMIN
 $ mv tnsnames.ora tnsnames.ora_before_ldap
 $ vi sqlnet.ora
@@ -194,25 +208,33 @@ DIRECTORY_SERVER_TYPE = OID
 Try to connect to listener on host2
 $ tnsping TEST2
 should be OK
-```
+#+end_example
 
-## troubleschooting ##
-### slaptest: bad configuration file! ###
+** troubleschooting
+*** slaptest: bad configuration file!
+#+begin_example
 # /etc/init.d/ldap restart
+#+end_example
+
 Checking configuration files for slapd:  slaptest: bad configuration file! [FAILED](FAILED.md)
 
 But
+#+begin_example
 # slaptest -f orainf.schema
+#+end_example
+
 config file testing succeeded
 
 Solution: make sure that the whole path to configuration file is accesible to ldap user
 
-### tnsping does not work with ldap ###
+*** tnsping does not work with ldap
+#+begin_example
 $ tnsping TEST2
 TNS-03505: Failed to resolve name
 
 You can try to enable network tracing using
 # netmgr
+#+end_example
 
 In my case it turned out that
 Quering the directory for dn: cn=TEST2,cn=OracleContext,dc=orainf, dc=com
