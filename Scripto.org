@@ -6,7 +6,7 @@ I call this one 'scripto' and place it always in HOME directory. It is called 's
 
 #+begin_example
 $ cd
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/scripto scripto 
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/scripto
 $ cd 
 #+end_example
 
