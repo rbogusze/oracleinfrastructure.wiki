@@ -136,6 +136,8 @@ http://public-yum.oracle.com/
 # wget http://public-yum.oracle.com/public-yum-el5.repo
 # vim public-yum-el5.repo
 Change enabled=0 to enabled=1 in ol5_u8_base
+# wget http://public-yum.oracle.com/RPM-GPG-KEY-oracle-el5 -O /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+
 
 # yum install oracle-validated
 # service iptables stop
