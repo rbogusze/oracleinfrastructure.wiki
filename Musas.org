@@ -37,6 +37,7 @@ Some packages and directory setup
 
 # yum install httpd
 # chkconfig httpd on
+# /etc/init.d/httpd start
 # yum install php53 php53-gd lynx
 ```
 
