@@ -144,9 +144,17 @@ Change enabled=0 to enabled=1 in ol5_u8_base
 
 Download linux_11gR2_client.zip from Oracle
 
+$ cksum linux_11gR2_client.zip 
+1997033971 642016988 linux_11gR2_client.zip
+$ unzip linux_11gR2_client.zip
+
+Or for 64-bit download linux.x64_11gR2_client.zip from Oracle
+
 $ cksum linux.x64_11gR2_client.zip 
 3654981652 706187979 linux.x64_11gR2_client.zip
 $ unzip linux.x64_11gR2_client.zip
+
+Run installer
 $ cd client
 $ ./runInstaller
 Select Installation Type -> Administrator
