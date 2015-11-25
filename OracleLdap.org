@@ -139,7 +139,7 @@ Change enabled=0 to enabled=1 in ol5_u8_base
 # wget http://public-yum.oracle.com/RPM-GPG-KEY-oracle-el5 -O /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
 
 
-# yum install oracle-validated
+# yum install oracle-validated pdksh
 # service iptables stop
 
 Download linux_11gR2_client.zip from Oracle
