@@ -92,19 +92,9 @@ Install logsurfer
 # make install
 #+end_example
 
-To make life more colorful I use the package logmon
+To make life more colorful I use the tool 'ack'
+# yum install ack
 
-Install logmon
-#+begin_example
-# cd /opt
-# yum install ncurses-devel gcc-c++
-# wget http://www.edespot.com/code/LogMon/LogMon-0.4.3.src.tgz
-# tar xvzf LogMon-0.4.3.src.tgz
-# cd LogMon-0.4.3
-# ./configure
-# make
-# make install
-#+end_example
 
 Add to crontab oralms\_gather\_monitor.sh to refresh the broken tail connections.
 #+begin_example
