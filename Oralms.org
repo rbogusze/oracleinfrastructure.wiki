@@ -170,5 +170,6 @@ $ crontab -e
 After that the only thing that you have to do to see the logs is:
 
 =$ cd ~/oi_oralms=
+
 =$ ./oralms_view.sh=
 
