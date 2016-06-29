@@ -13,7 +13,7 @@ Add conf_repo to local CVS
 =$ cvs co -d conf_repo conf_repo=
 
 Install ViewVC to visualise the CVS repository
-
+#+begin_example
 http://www.viewvc.org/faq.html#installation
 
 Login to orainf as root
@@ -44,9 +44,7 @@ cvs:x:54323:apache
 # /etc/init.d/httpd restart
 
 http://logwatch/viewvc/
-
-
-
+#+end_example
 
 Checkout the main project files
 
