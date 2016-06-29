@@ -151,13 +151,23 @@ You can run manually the steps to have a total control or let the crontab do it 
 | oralms_filter.sh | Filters all the trash that is defined in filter_all.conf | Takes /tmp/global_alert_raw.log and produces /tmp/global_alert.log |
 | oralms_view.sh | Adds colors | Takes /tmp/global_alert.log |
 
+Everything can be automated from crontab.
 
-
-Add to crontab oralms\_gather\_monitor.sh to refresh the broken tail connections.
 #+begin_example
 $ crontab -e
 #
 # ORALMS
 #
+@reboot (. ~/.bash_profile; sleep 30; /home/orainf/oi_oralms/oralms_gather_monitor.sh)
+@reboot (. ~/.bash_profile; sleep 180; cd ~/oi_oralms; /usr/bin/screen -dmS alert_log ./oralms_filter.sh filter_all.conf)
+@reboot (. ~/.bash_profile; sleep 240; cd tmp; /usr/bin/screen -dmS timestamp /usr/bin/watch -n 900 '/bin/date >> /tmp/global_alert_raw.log')
 */42 * * * * /home/orainf/oi_oralms/oralms_gather_monitor.sh
+*/16 * * * * /home/orainf/oi_oralms/delete_stale_tail.sh 2>&1 >> /tmp/global_alert.log
+58 */1 * * * /home/orainf/oi_oralms/report.sh 2>&1 >> /tmp/global_alert.log
+* * * * * /home/orainf/oi_oralms/create_html_page.sh > /var/www/html/alert_log.html
 #+end_example
+
+After that the only thing that you have to do to see the logs is:
+=$ cd ~/oi_oralms=
+=$ ./oralms_view.sh=
+
