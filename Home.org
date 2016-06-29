@@ -26,7 +26,7 @@ at some point.
    visualise them and draw some historical trends - [[Defcon][Defcon]].
 9. Proactively monitor database never to make the same mistake again -
    [[Promon][Promon]].
-10. Store some information/files to see the changes over time [[Conf][Conf]]
+10. Store some information/files to see the changes over time - [[Conf][Conf]]
 
 Disclaimer. I am a poor programmer. I am absolutely sure that most of
 the code that will be presented here could be better written. However
