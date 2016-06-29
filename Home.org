@@ -35,7 +35,7 @@ the code presented was created long time ago, I still use it, so maybe
 just maybe it is worth something to somebody else.
 
 I do not claim this is the best way to do things, this is just the way I
-do things. If you find any errors, comments You are most welcome to
+do things. If you find any errors, comments you are most welcome to
 contact me.
 
 * Oracle E-business Suite Tutorial
