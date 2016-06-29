@@ -10,24 +10,14 @@ The implementation is rather simple. I use low priviledged account that is able 
 
 Anyway this is what works for me.
 
-We need to create an unpriviledged user that will be able to connect to database host for us, without beeing asked for password, and do the tail -f of database alert log.
+We need to create an unpriviledged user that will be able to connect to database host for us, without being asked for password, and do the tail -f of database alert log.
 
-On the logwatch host prevent SSH session from beeing time-out by some firewall or other network equipment add the following parameters to the Host **section :
-
-#+begin_example
-!!! check again, are those parameters valid? !!!
-# vim /etc/ssh/sshd_config
-#ServerAliveInterval 300
-#ServerAliveCountMax 2
-#+end_example
-
-
-Install some additional packages
+Install some additional packages on the logwatch host 
 #+begin_example
 # yum install perl-LDAP gcc expect
 #+end_example
 
-On the DB host that will be monitored create an unpriviledged user, for example named logwatch on each database host. We will connect as that user to tail the alert log from logwatch host.
+On the DB host that will be monitored create an unprivileged user, for example named logwatch on each database host. We will connect as that user to tail the alert log from logwatch host.
 #+begin_example
 # adduser logwatch
 # passwd logwatch
@@ -38,6 +28,10 @@ Allow for others to read the alertlog file. E.g.
 #+begin_example
 $ chmod o+r /TEST/u01/app/oracle/admin/TEST/bdump/alert_TEST2.log
 #+end_example
+
+Now the trick is to connect remotely with ssh without the question for password. This should be done using the private/public key authentication, but for places where it is not possible (for whatever reasons) there is an expect wrapper that deals with plain ssh login.
+
+*** Setting up the private/public key authentication
 
 I do not want to repeat the procedure that has been explained many times. For example use the procedure described in secion 'Configuring the Secure Shell'
 http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFGBJ
