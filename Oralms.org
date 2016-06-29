@@ -126,16 +126,6 @@ To make life more colorful I use the tool 'ack'
 # yum install ack
 
 
-Add to crontab oralms\_gather\_monitor.sh to refresh the broken tail connections.
-#+begin_example
-$ crontab -e
-#
-# ORALMS
-#
-*/42 * * * * /home/orainf/oi_oralms/oralms_gather_monitor.sh
-#+end_example
-
-
 Now running the console can be done in two following steps
 #+begin_example
 $ cd oi_oralms
@@ -153,3 +143,19 @@ $ watch -n 900 'date >> ./global_alert_raw.log'
 #+end_example
 
 Go back to alert log view by pressing 'Ctr + a n' you should see some aler log messages. Try rebooting a database or causing an ORA-600 to see some nice colors :)
+
+*** Maintenance
+You can run manually the steps to have a total control or let the crontab do it for you. Basically there are three steps:
+
+| To gather the alert logs from remote locations |
+
+
+
+Add to crontab oralms\_gather\_monitor.sh to refresh the broken tail connections.
+#+begin_example
+$ crontab -e
+#
+# ORALMS
+#
+*/42 * * * * /home/orainf/oi_oralms/oralms_gather_monitor.sh
+#+end_example
