@@ -45,9 +45,44 @@ $ ssh -l logwatch dbhost
 logwatch@dbhost$ tail /TEST/u01/app/oracle/admin/TEST/bdump/alert_TEST.log
 #+end_example
 
+*** Setting up the plain ssh authentication
+! Attention. This is not the way it should be setup. By using plain ssh we have to somewhere store the passwords. They are stored not in plain text, but just a hash so it is not really much consolation and can not be considered secure. Do it at your own risk. (as everything elase by the way) !
+
+Passwords are stored in plain text file ~/.passwords file. They are not stored in plain text, but in a hash. The index is random and is here just to avoid storing this hash in LDAP, where just an index is stored.
+
+Lets go through the procedure of adding a new password. Assume that we have a password 'ora' that will be used to login as logwatch user to remote host.
+
+#+begin_example
+First lets generate a random index number
+$ echo $RANDOM
+index: 13518
+
+Lets has this index. Hash index goes to LDAP
+$ echo "13518" | base64
+MTM1MTgK
+
+In LDAP we will have the following attributes set:
+orainfOsLogwatchUser: logwatch
+orainfOsLogwatchUserAuth: password
+orainfOsLogwatchIndexHash: MTM1MTgK
+
+Now let's create the actual password hash. This goes to .password file
+$ echo "ora" | base64
+b3JhCg==
+
+Joining the plain index number and password hash is what is stored in the file.
+$ cat .passwords
+13518 b3JhCg==
+#+end_example
+
+
+
+
+
+*** Add attributes to databases TEST
 Again we use the LDAP to decide where are the alert logs located and which user should be used to login to remote host.
 
-Add three attributes to databases TEST
+
 #+begin_example
 orainfOsLogwatchUser: logwatch
 orainfDbAlertLogFile: <provide actual locations>
