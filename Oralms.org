@@ -75,7 +75,7 @@ $ cat .passwords
 13518 b3JhCg==
 #+end_example
 
-
+The way the password is read starts with the LDAP hash. After decryption it we get the plain index number. With the number we search the =.passwords= file and get actual password hash, which after decryption reveals the actual password. Security by obscurity, but allows not to store passwords in LDAP and store them in a plain text file where it is not so obvious which password is for what purpose.
 
 
 
@@ -87,6 +87,7 @@ Again we use the LDAP to decide where are the alert logs located and which user 
 orainfOsLogwatchUser: logwatch
 orainfDbAlertLogFile: <provide actual locations>
 orainfDbAlertLogMonitoring: TRUE
+orainfOsLogwatchUserAuth: password/(do not set this attribute is public/private key is used, this is the default then)
 #+end_example
 
 Download the scripts that does the work
