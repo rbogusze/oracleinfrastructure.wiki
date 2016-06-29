@@ -34,6 +34,7 @@ Now the trick is to connect remotely with ssh without the question for password.
 *** Setting up the private/public key authentication
 
 I do not want to repeat the procedure that has been explained many times. For example use the procedure described in secion 'Configuring the Secure Shell'
+
 http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFGBJ
 
 The final result should be the ability to login to remote hosts without beeing asked for password.
