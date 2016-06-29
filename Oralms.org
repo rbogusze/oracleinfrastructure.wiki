@@ -35,7 +35,7 @@ Now the trick is to connect remotely with ssh without the question for password.
 
 I do not want to repeat the procedure that has been explained many times. For example use the procedure described in secion 'Configuring the Secure Shell'
 
-http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFGBJ
+[[http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFGBJ][http://download.oracle.com/docs/cd/B19306_01/rac.102/b28759/preparing.htm#BABGFGBJ]]
 
 The final result should be the ability to login to remote hosts without beeing asked for password.
 
@@ -66,13 +66,12 @@ $ cd oi_oralms
 $ ./oralms_gather_monitor.sh
 #+end_example
 
-Now you should be able to see in /tmp/global\_alert\_raw.log that the logs are comming. Test it by logging to database host and add some test message to alert log. You should shortly see that on global\_alert\_raw.log.
+Now you should be able to see in '/tmp/global_alert_raw.log' that the logs are coming. Test it by logging to database host and add some test message to alert log. You should shortly see that on 'global_alert_raw.log'.
 
 Few explanations about the format. Each line is preceeded with meta information describing from which database it is comming. I use the format
 #+begin_example
-<LDAP name>_<SID>_<hostname>_<A for alertlog, D for dataguard log 
+<LDAP name>_<hostname>
 #+end_example
-(later more about it).
 
 As many of the messages recorded in alertlogs are informational in nature I decide to filter those I find useless. To do that I use the logsurfer package.
 
