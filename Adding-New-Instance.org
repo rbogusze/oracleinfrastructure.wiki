@@ -26,7 +26,7 @@ orclSid: TEST
 
 Now the way I usually do it is to replace the TEST with something more meaningful and add some new attributes if I need them. So at the end it looks like:
 #+begin_example
-28 cn=PROD2,cn=OracleContext,dc=orainf,dc=com
+29 cn=PROD2,cn=OracleContext,dc=orainf,dc=com
 objectClass: orclService
 orclOracleHome: /TEST/u01/app/oracle/product/10.2
 cn: PROD2
@@ -37,7 +37,7 @@ orainfDbMusasEnd: 23:00
 orainfDbMusasMonitoring: TRUE
 orainfDbMusasMonitoringMode: awr
 orainfDbRrdoraIndexHash: MjQyNzcK
-orainfDbRrdoraUser: apps
+orainfDbRrdoraUser: scott
 orainfOsLogwatchIndexHash: MjE0MzUK
 orainfOsLogwatchUser: logwatch
 orainfOsLogwatchUserAuth: password
@@ -46,5 +46,38 @@ orclSid: PROD2
 orclSystemName: prd-02
 orclVersion: 11.2.0.4
 #+end_example
+
+What the attributes are used for should be rather self explanatory:
+
+Those are used by [[Oralms][Oralms]] to monitor the alertlogs.
+#+begin_example
+orainfDbAlertLogFile: /u01/app/oracle/diag/rdbms/prod/prod2/trace/alert_prod2.log
+orainfDbAlertLogMonitoring: TRUE 
+#+end_example
+
+This is how to login to the remote host
+#+begin_example
+orainfOsLogwatchIndexHash: MjE0MzUK
+orainfOsLogwatchUser: logwatch
+orainfOsLogwatchUserAuth: password
+#+end_example
+
+Here we set the begin/end time for storing AWR reports that are done by [[Musas][Musas]] and visualize by [[Defcon][Defcon]]
+#+begin_example
+orainfDbMusasStart: 00:00
+orainfDbMusasEnd: 23:00
+orainfDbMusasMonitoring: TRUE
+orainfDbMusasMonitoringMode: awr
+#+end_example
+
+This is how to login to DB to generate AWR
+#+begin_example
+orclNetDescString: (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=prd-02)(PORT=1521))(CONNECT_DATA=(SID=PROD2)))
+orainfDbRrdoraUser: scott
+orainfDbRrdoraIndexHash: MjQyNzcK
+#+end_example
+
+
+
 
 
