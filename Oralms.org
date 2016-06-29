@@ -147,7 +147,9 @@ Go back to alert log view by pressing 'Ctr + a n' you should see some aler log m
 *** Maintenance
 You can run manually the steps to have a total control or let the crontab do it for you. Basically there are three steps:
 
-| To gather the alert logs from remote locations |
+| oralms_gather_monitor.sh | gather the alert logs from remote locations | Produces /tmp/global_alert_raw.log and files in /tmp/oralms |
+| oralms_filter.sh | Filters all the trash that is defined in filter_all.conf | Takes /tmp/global_alert_raw.log and produces /tmp/global_alert.log |
+| oralms_view.sh | Adds colors | Takes /tmp/global_alert.log |
 
 
 
