@@ -77,7 +77,9 @@ $ cat .passwords
 
 The way the password is read starts with the LDAP hash. After decryption it we get the plain index number. With the number we search the =.passwords= file and get actual password hash, which after decryption reveals the actual password. Security by obscurity, but allows not to store passwords in LDAP and store them in a plain text file where it is not so obvious which password is for what purpose.
 
+Just not to leave the password in clear text delete the bash history
 
+=$ history -c=
 
 *** Add attributes to databases TEST
 Again we use the LDAP to decide where are the alert logs located and which user should be used to login to remote host.
