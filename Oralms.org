@@ -127,6 +127,11 @@ Install logsurfer
 To make life more colorful I use the tool 'ack'
 # yum install ack
 
+or if ack is not found in repository you use
+# curl http://beyondgrep.com/ack-2.14-single-file > ack
+# chmod 755 ack
+# mv -i ack /bin/
+
 
 Now running the console can be done in two following steps
 #+begin_example
