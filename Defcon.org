@@ -54,6 +54,11 @@ $ tar xvzf jpgraph-1.20.5.tar.gz
 
 * General postinstall tasks
 
+Install PHP
+#+begin_example
+# yum install php53 php53-gd
+#+begin_example
+
 Enable apache user to access the /home/orainf/scripto/php/my_library.php
 #+begin_example
 # chmod g+rx /home/orainf/
@@ -61,7 +66,7 @@ Enable apache user to access the /home/orainf/scripto/php/my_library.php
 
 # mkdir -p /usr/X11R6/lib/X11/fonts/truetype
 # cp /var/www/html/oi_defcon_aw*/arial.ttf /usr/X11R6/lib/X11/fonts/truetype/
-#+end_example
+#+begin_example
 
 * Usage
 
