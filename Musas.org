@@ -7,10 +7,10 @@ This project simply collects the AWR reports once a day together with SQL report
 Installation
 ```
 $ cd
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_musas_awr oi_musas_awr
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_musas_awr
 $ svn propset svn:keywords "Header" awr_reports.sh
 
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_musas_statspack oi_musas_statspack
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_musas_statspack
 ```
 
 Usual LDAP attributes
