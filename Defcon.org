@@ -57,6 +57,7 @@ $ tar xvzf jpgraph-1.20.5.tar.gz
 Install PHP
 #+begin_example
 # yum install php53 php53-gd
+# /etc/init.d/httpd restart
 #+end_example
 
 Enable apache user to access the /home/orainf/scripto/php/my_library.php
