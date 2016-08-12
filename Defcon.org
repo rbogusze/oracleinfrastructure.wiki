@@ -60,7 +60,7 @@ Enable apache user to access the /home/orainf/scripto/php/my_library.php
 # chmod o+rx /home/orainf/
 
 # mkdir -p /usr/X11R6/lib/X11/fonts/truetype
-$ scp arial.ttf root@logwatch:/usr/X11R6/lib/X11/fonts/truetype/
+# cp /var/www/html/oi_defcon_aw*/arial.ttf /usr/X11R6/lib/X11/fonts/truetype/
 #+end_example
 
 * Usage
