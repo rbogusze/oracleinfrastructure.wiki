@@ -28,6 +28,11 @@ SQL> grant execute on sys.DBMS_WORKLOAD_REPOSITORY to perfstat;
 
 Some packages and directory setup
 ```
+# yum install httpd
+# chkconfig httpd on
+# /etc/init.d/httpd start
+# yum install php53 php53-gd lynx
+
 # mkdir /var/www/html/awr_reports
 # chown orainf:orainf /var/www/html/awr_reports
 
@@ -35,10 +40,7 @@ Some packages and directory setup
 # chown orainf:orainf /var/www/html/statspack_reports
 
 
-# yum install httpd
-# chkconfig httpd on
-# /etc/init.d/httpd start
-# yum install php53 php53-gd lynx
+
 ```
 
 Basically the whole point is to issue a commands like:
