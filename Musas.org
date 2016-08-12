@@ -8,7 +8,7 @@ Installation
 ```
 $ cd
 $ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_musas_awr
-$ svn propset svn:keywords "Header" awr_reports.sh
+??? not sure any more about that??? $ svn propset svn:keywords "Header" awr_reports.sh
 or
 $ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_musas_statspack
 ```
