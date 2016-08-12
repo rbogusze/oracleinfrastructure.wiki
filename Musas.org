@@ -19,6 +19,8 @@ orainfDbMusasMonitoring: TRUE
 orainfDbMusasMonitoringMode: awr | statspack
 orainfDbMusasStart: 08:00
 orainfDbMusasEnd: 16:00
+orainfDbRrdoraIndexHash: xxccxx
+orainfDbRrdoraUser: perfstat
 ```
 
 Rights for the orainfDbRrdoraUser
