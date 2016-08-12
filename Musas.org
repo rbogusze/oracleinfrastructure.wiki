@@ -9,7 +9,7 @@ Installation
 $ cd
 $ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_musas_awr
 $ svn propset svn:keywords "Header" awr_reports.sh
-
+or
 $ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_musas_statspack
 ```
 
@@ -35,7 +35,7 @@ Some packages and directory setup
 
 # mkdir /var/www/html/awr_reports
 # chown orainf:orainf /var/www/html/awr_reports
-
+or
 # mkdir /var/www/html/statspack_reports
 # chown orainf:orainf /var/www/html/statspack_reports
 
