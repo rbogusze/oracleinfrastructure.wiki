@@ -32,12 +32,23 @@ $ tar xvzf jpgraph-1.20.5.tar.gz
 
 * Installation for AWR Oracle 11g
 #+begin_example
-# mkdir /var/www/html/oi_defcon_awr
+# mkdir /var/www/html/oi_defcon_awr11
 # chown orainf:orainf /var/www/html/oi_defcon_awr11
 
 $ cd /var/www/html/
 $ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_defcon_awr11
-$ cd oi_defcon_awr
+$ cd oi_defcon_awr11
+$ tar xvzf jpgraph-1.20.5.tar.gz
+#+end_example
+
+* Installation for AWR Oracle 12c
+#+begin_example
+# mkdir /var/www/html/oi_defcon_awr12
+# chown orainf:orainf /var/www/html/oi_defcon_awr12
+
+$ cd /var/www/html/
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_defcon_awr12
+$ cd oi_defcon_awr12
 $ tar xvzf jpgraph-1.20.5.tar.gz
 #+end_example
 
