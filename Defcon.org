@@ -4,25 +4,44 @@ This project as a prerequisite needs the [Musas](Musas.md) project running - to 
 
 This project was born from the need to somehow show developers a nice picture that will tell them more than the raw numbers.
 
-* Installation
-#+begin_example
-# mkdir /var/www/html/oi_defcon_awr
-# chown orainf:orainf /var/www/html/oi_defcon_awr
+Oracle is changing the AWR report format with every major release, that is why there are different projects.
 
+* Installation for Statspack 
+Old fashioned Statspack, have not used since Oracle 9.
+
+#+begin_example
 # mkdir /var/www/html/oi_defcon_statspack
 # chown orainf:orainf /var/www/html/oi_defcon_statspack
 
 $ cd /var/www/html/
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_defcon_awr oi_defcon_awr
-$ cd oi_defcon_awr
-$ tar xvzf jpgraph-1.20.5.tar.gz
-
-$ cd /var/www/html/
-$ svn checkout https://oracleinfrastructure.googlecode.com/svn/trunk/oi_defcon_statspack oi_defcon_statspack
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_defcon_statspack
 $ cd oi_defcon_statspack
 $ tar xvzf jpgraph-1.20.5.tar.gz
 #+end_example
+ 
+* Installation for AWR Oracle 10g
+#+begin_example
+# mkdir /var/www/html/oi_defcon_awr
+# chown orainf:orainf /var/www/html/oi_defcon_awr
 
+$ cd /var/www/html/
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_defcon_awr
+$ cd oi_defcon_awr
+$ tar xvzf jpgraph-1.20.5.tar.gz
+#+end_example
+
+* Installation for AWR Oracle 11g
+#+begin_example
+# mkdir /var/www/html/oi_defcon_awr
+# chown orainf:orainf /var/www/html/oi_defcon_awr11
+
+$ cd /var/www/html/
+$ svn checkout https://github.com/rbogusze/oracleinfrastructure/trunk/oi_defcon_awr11
+$ cd oi_defcon_awr
+$ tar xvzf jpgraph-1.20.5.tar.gz
+#+end_example
+
+* General postinstall tasks
 
 Enable apache user to access the /home/orainf/scripto/php/my_library.php
 #+begin_example
