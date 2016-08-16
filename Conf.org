@@ -36,6 +36,7 @@ or
 # cp httpd.conf httpd.conf_before_viewvc_`date -I`
 
 # cd /etc/viewvc
+# cp viewvc.conf viewvc.conf_org
 # vim /etc/viewvc/viewvc.conf
 # diff viewvc.conf viewvc.conf_org
 96c96
