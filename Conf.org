@@ -65,4 +65,6 @@ OK, the destination init file can be stored under:
 ldap 'orainfDbInitFile' 
 
 Add orainf to cvs group to permanently remove files from repository
+#+begin_example
 # usermod -a -G cvs orainf
+#+end_example
