@@ -58,7 +58,7 @@ $ echo $RANDOM
 index: 13518
 
 Lets has this index. Hash index goes to LDAP
-$ echo "13518" | base64
+$ echo '13518' | base64
 MTM1MTgK
 
 In LDAP we will have the following attributes set:
@@ -67,7 +67,7 @@ orainfOsLogwatchUserAuth: password
 orainfOsLogwatchIndexHash: MTM1MTgK
 
 Now let's create the actual password hash. This goes to .password file
-$ echo "ora" | base64
+$ echo 'ora' | base64
 b3JhCg==
 
 Joining the plain index number and password hash is what is stored in the file.
