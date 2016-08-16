@@ -6,11 +6,20 @@ Very simplistic, just stores the files in local CVS repository.
 
 Install CVS server as described in [[Promon][Promon]] wiki
 
-=$ mkdir conf_repo=
-
 Add conf_repo to local CVS
+#+begin_example
+# cd /home/cvs
+# mkdir conf_repo
+# chown cvs:cvs conf_repo
+#+end_example
 
-=$ cvs co -d conf_repo conf_repo=
+
+Checkout the conf_repo directory
+#+begin_example
+$ export CVSROOT=:pserver:cvs@logwatch:/home/cvs
+$ cvs login
+$ cvs co -d conf_repo conf_repo
+#+end_example
 
 Install ViewVC to visualise the CVS repository
 
