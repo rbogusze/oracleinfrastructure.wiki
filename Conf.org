@@ -4,7 +4,7 @@ Then I added SQL output from queries like segment stats - to see the growth and 
 
 Very simplistic, just stores the files in local CVS repository.
 
-Install CVS server as described in promon wiki
+Install CVS server as described in [[Promon][Promon]] wiki
 
 =$ mkdir conf_repo=
 
