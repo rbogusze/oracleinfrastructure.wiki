@@ -180,3 +180,8 @@ After that the only thing that you have to do to see the logs is:
 
 =$ ./oralms_view.sh=
 
+It happens often for mu to run this from virtualised machine, then I usually add this as root:
+#+begin_example
+# crontab -l
+@reboot rm -Rf /tmp/*
+#+end_example
