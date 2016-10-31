@@ -69,7 +69,7 @@ Add orainf to cvs group to permanently remove files from repository
 # usermod -a -G cvs orainf
 #+end_example
 
-Execute manuallz, then add to crontab.
+Execute manually, then add to crontab.
 #+begin_example
 #
 # OI_CONF - get and store init file, SPMs, AD_BUGS to spot changes
