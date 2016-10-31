@@ -69,6 +69,17 @@ Add orainf to cvs group to permanently remove files from repository
 # usermod -a -G cvs orainf
 #+end_example
 
+Add empty dir to repository for diff between environments
+#+begin_example
+$ cd /home/orainf/conf_repo
+$ mkdir between_DBs
+$ cvs add between_DBs
+Directory /home/cvs/conf_repo/between_DBs added to the repository
+
+#+end_example
+
+
+
 Execute manually, then add to crontab.
 #+begin_example
 #
