@@ -28,6 +28,7 @@ at some point.
    [[Promon][Promon]].
 10. Store some information/files to see the changes over time - [[Conf][Conf]]
 11. Glue it all together. Walk through adding a new DB instance to monitoring - [[Adding New Instance][Adding New Instance]]
+12. Health checks [[Hcheckdoc][Hcheckdoc]]
 
 Disclaimer. I am a poor programmer. I am absolutely sure that most of
 the code that will be presented here could be better written. However
