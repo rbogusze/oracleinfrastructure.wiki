@@ -129,13 +129,16 @@ ad72ac6f3d13d41f6ec74a16dd7666c0  logsurfer+-1.6b.tar.gz
 #+end_example
 
 To make life more colorful I use the tool 'ack'
+#+begin_example
 # yum install ack
+#+end_example
 
 or if ack is not found in repository you use
+#+begin_example
 # curl http://beyondgrep.com/ack-2.14-single-file > ack
 # chmod 755 ack
 # mv -i ack /bin/
-
+#+end_example
 
 Now running the console can be done in two following steps
 #+begin_example
