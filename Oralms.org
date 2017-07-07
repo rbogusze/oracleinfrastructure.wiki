@@ -119,6 +119,7 @@ Install logsurfer
 # wget https://distfiles.macports.org/logsurfer/logsurfer+-1.6b.tar.gz
 or
 # wget http://www.mirrorservice.org/sites/distfiles.macports.org/logsurfer/logsurfer+-1.6b.tar.gz
+or you can find it in ~/scripto/bin
 # md5sum logsurfer+-1.6b.tar.gz
 ad72ac6f3d13d41f6ec74a16dd7666c0  logsurfer+-1.6b.tar.gz
 # tar xvzf logsurfer+-1.6b.tar.gz
@@ -135,7 +136,10 @@ To make life more colorful I use the tool 'ack'
 
 or if ack is not found in repository you use
 #+begin_example
-# curl http://beyondgrep.com/ack-2.14-single-file > ack
+# curl https://beyondgrep.com/ack-2.18-single-file > ack
+or you can find it in ~/scripto/bin
+# md5sum ack-2.18-single-file
+e8ebfd7a7ec8476bffd4686bf7b14fd7  ack-2.18-single-file
 # chmod 755 ack
 # mv -i ack /bin/
 #+end_example
