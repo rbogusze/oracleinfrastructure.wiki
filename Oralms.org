@@ -117,6 +117,10 @@ Install logsurfer
 #+begin_example
 # cd /opt
 # wget https://distfiles.macports.org/logsurfer/logsurfer+-1.6b.tar.gz
+or
+# wget http://www.mirrorservice.org/sites/distfiles.macports.org/logsurfer/logsurfer+-1.6b.tar.gz
+# md5sum logsurfer+-1.6b.tar.gz
+ad72ac6f3d13d41f6ec74a16dd7666c0  logsurfer+-1.6b.tar.gz
 # tar xvzf logsurfer+-1.6b.tar.gz
 # cd logsurfer+-1.6b
 # ./configure
